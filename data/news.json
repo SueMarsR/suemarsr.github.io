@@ -1,6 +1,10 @@
 [
   {
     "date": "Sep 2026",
+    "html": "Our paper <a href=\"https://arxiv.org/abs/2608.22149\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link\">\"Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints\"</a> was accepted as a <strong>Spotlight</strong> at <strong>CoRL 2026</strong>."
+  },
+  {
+    "date": "Sep 2026",
     "html": "Our paper <a href=\"https://arxiv.org/abs/2605.15777\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link\">\"SaaS-Bench: Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows?\"</a> was accepted as a poster at <strong>NeurIPS 2026 ED Track</strong>."
   },
   {

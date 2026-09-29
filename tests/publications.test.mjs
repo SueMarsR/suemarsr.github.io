@@ -85,17 +85,57 @@ test('SaaS-Bench marks its first three authors as equal contributors', async () 
   );
 });
 
-test('recent publications foreground the NeurIPS and latest EMNLP 2026 papers', async () => {
+test('recent publications foreground Meta-Ctrl and SaaS-Bench', async () => {
   const publications = JSON.parse(await readFile(new URL('../data/publications.json', import.meta.url), 'utf8'));
   const mountEl = { innerHTML: '' };
 
   renderRecentPublications(publications, mountEl, 2);
 
+  assert.match(mountEl.innerHTML, /Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints/);
+  assert.match(mountEl.innerHTML, /CoRL 2026 \(Spotlight\)/);
   assert.match(mountEl.innerHTML, /SaaS-Bench: Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows\?/);
   assert.match(mountEl.innerHTML, /NeurIPS 2026 ED Track \(Poster\)/);
-  assert.match(mountEl.innerHTML, /CLAMP: Constrained Decoding for Vision-Language Embodied Planning/);
-  assert.match(mountEl.innerHTML, /EMNLP 2026 Findings/);
-  assert.doesNotMatch(mountEl.innerHTML, /MMGR/);
+  assert.doesNotMatch(mountEl.innerHTML, /CLAMP/);
+});
+
+test('Meta-Ctrl publication matches its canonical paper record', async () => {
+  const publications = JSON.parse(await readFile(new URL('../data/publications.json', import.meta.url), 'utf8'));
+  const metaCtrl = publications.find((pub) => pub.title.startsWith('Meta-Ctrl:'));
+
+  assert.ok(metaCtrl, 'Meta-Ctrl publication is missing');
+  assert.equal(publications[0], metaCtrl, 'Meta-Ctrl should be the newest publication');
+  assert.equal(metaCtrl.venue, 'CoRL 2026 (Spotlight)');
+  assert.deepEqual(
+    metaCtrl.authors.map(({ name, equalContrib, isMe }) => ({ name, equalContrib, isMe })),
+    [
+      { name: 'Gwen Yidou-Weng', equalContrib: true, isMe: undefined },
+      { name: 'Edward Sun', equalContrib: true, isMe: undefined },
+      { name: 'Tianyi Ma', equalContrib: undefined, isMe: true },
+      { name: 'Metin Alp Dogan', equalContrib: undefined, isMe: undefined },
+      { name: 'Benjie Wang', equalContrib: undefined, isMe: undefined },
+      { name: 'Allen Peng', equalContrib: undefined, isMe: undefined },
+      { name: 'Guy Van den Broeck', equalContrib: undefined, isMe: undefined },
+      { name: 'Yuchen Cui', equalContrib: undefined, isMe: undefined },
+    ],
+  );
+  assert.deepEqual(metaCtrl.links, {
+    pdf: 'https://arxiv.org/abs/2608.22149',
+    project: 'https://meta-ctrlg.github.io/',
+  });
+  assert.match(metaCtrl.bibtex, /^@inproceedings\{YidouWengCoRL26,/);
+  assert.match(metaCtrl.bibtex, /Proceedings of the 10th Annual Conference on Robot Learning \(CoRL\)/);
+});
+
+test('Meta-Ctrl uses a square SVG cover consistent with the publication series', async () => {
+  const publications = JSON.parse(await readFile(new URL('../data/publications.json', import.meta.url), 'utf8'));
+  const metaCtrl = publications.find((pub) => pub.title.startsWith('Meta-Ctrl:'));
+
+  assert.equal(metaCtrl.image, 'data/images/pub/publication-Meta-Ctrl.svg');
+
+  const svg = await readFile(new URL('../data/images/pub/publication-Meta-Ctrl.svg', import.meta.url), 'utf8');
+  assert.match(svg, /viewBox="0 0 256 256"/);
+  assert.match(svg, /width="256" height="256"/);
+  assert.match(svg, />Meta-Ctrl<\/text>/);
 });
 
 test('recent publication title prefers the project page over the paper link', () => {

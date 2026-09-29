@@ -23,3 +23,17 @@ test('homepage news no longer announces the UniPat internship', async () => {
 
   assert.doesNotMatch(mountEl.innerHTML, /Joining[\s\S]*Research Intern/i);
 });
+
+test('homepage news leads with the Meta-Ctrl CoRL 2026 Spotlight acceptance', async () => {
+  const news = JSON.parse(await readFile(new URL('../data/news.json', import.meta.url), 'utf8'));
+  const mountEl = { innerHTML: '' };
+
+  renderNews(news, mountEl, 1);
+
+  assert.match(mountEl.innerHTML, /Sep 2026/);
+  assert.match(mountEl.innerHTML, /Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints/);
+  assert.match(mountEl.innerHTML, /href="https:\/\/arxiv\.org\/abs\/2608\.22149"/);
+  assert.match(mountEl.innerHTML, /CoRL 2026/);
+  assert.match(mountEl.innerHTML, /Spotlight/);
+  assert.doesNotMatch(mountEl.innerHTML, /SaaS-Bench/);
+});

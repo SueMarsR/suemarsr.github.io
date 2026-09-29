@@ -1,5 +1,25 @@
 [
   {
+    "title": "Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints",
+    "authors": [
+      { "name": "Gwen Yidou-Weng", "equalContrib": true },
+      { "name": "Edward Sun", "equalContrib": true },
+      { "name": "Tianyi Ma", "isMe": true },
+      { "name": "Metin Alp Dogan" },
+      { "name": "Benjie Wang" },
+      { "name": "Allen Peng" },
+      { "name": "Guy Van den Broeck" },
+      { "name": "Yuchen Cui" }
+    ],
+    "venue": "CoRL 2026 (Spotlight)",
+    "image": "data/images/pub/publication-Meta-Ctrl.svg",
+    "links": {
+      "pdf": "https://arxiv.org/abs/2608.22149",
+      "project": "https://meta-ctrlg.github.io/"
+    },
+    "bibtex": "@inproceedings{YidouWengCoRL26,\n  title={Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints},\n  author={Yidou-Weng, Gwen and Sun, Edward and Ma, Tianyi and Dogan, Metin Alp and Wang, Benjie and Peng, Allen and Van den Broeck, Guy and Cui, Yuchen},\n  booktitle={Proceedings of the 10th Annual Conference on Robot Learning (CoRL)},\n  year={2026},\n  month={nov},\n  eprint={2608.22149},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2608.22149}\n}"
+  },
+  {
     "title": "SaaS-Bench: Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows?",
     "authors": [
       { "name": "Kean Shi", "equalContrib": true },
