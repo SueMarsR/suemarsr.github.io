@@ -20,6 +20,10 @@
   },
   "archive": [
     {
+      "title": "PaperBenchX: Can AI Reproduce Science Across Disciplines?",
+      "url": "https://unipat.ai/blog/PaperBenchX"
+    },
+    {
       "title": "The Next Step for Robot Foundation Models: Adaptation, Reasoning, and Real-World Evaluation",
       "url": "#robot-foundation-models"
     },
