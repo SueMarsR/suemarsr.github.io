@@ -142,7 +142,7 @@ async function loadMarkdown(url) {
   return res.text();
 }
 
-export async function renderBlog(blog, { latestEl, archiveEl }) {
+export async function renderBlog(blog, { latestEl, archiveEl, heading = 'Latest Post' }) {
   if (latestEl && blog.latest) {
     const p = blog.latest;
     const meta = [p.date, p.source].filter(Boolean).join(' · ');
@@ -153,7 +153,7 @@ export async function renderBlog(blog, { latestEl, archiveEl }) {
     const hasSwitch = languageEntries.length > 1;
 
     latestEl.innerHTML = `
-      <h2 class="text-2xl font-bold border-b-2 border-blue-500 pb-2 mb-4">Latest Post</h2>
+      <h2 class="text-2xl font-bold border-b-2 border-blue-500 pb-2 mb-4">${escapeHtml(heading)}</h2>
       <article class="space-y-4 text-gray-700" id="${p.slug || 'latest-post'}">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -246,6 +246,7 @@ export async function renderBlog(blog, { latestEl, archiveEl }) {
   }
 
   if (archiveEl) {
+    const archivedPosts = (blog.archive || []).filter((p) => p.post);
     const items = (blog.archive || []).map((p) => `
       <li>
         <a href="${p.url}" ${p.url?.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="hover-highlight text-blue-600 font-semibold">
@@ -255,6 +256,16 @@ export async function renderBlog(blog, { latestEl, archiveEl }) {
 
     archiveEl.innerHTML = `
       <h2 class="text-2xl font-bold border-b-2 border-blue-500 pb-2 mb-4">Archive</h2>
-      <ul class="space-y-3 text-gray-700">${items}</ul>`;
+      <ul class="space-y-3 text-gray-700">${items}</ul>
+      ${archivedPosts.map((p) => `
+        <div class="mt-8 border-t pt-6" data-blog-archive-post="${escapeHtml(p.post.slug)}"></div>`).join('')}`;
+
+    for (const p of archivedPosts) {
+      await renderBlog({ latest: p.post }, {
+        latestEl: archiveEl.querySelector(`[data-blog-archive-post="${p.post.slug}"]`),
+        archiveEl: null,
+        heading: 'Previous Post',
+      });
+    }
   }
 }

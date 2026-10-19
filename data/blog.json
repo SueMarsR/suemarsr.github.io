@@ -1,22 +1,11 @@
 {
   "latest": {
-    "date": "Jun 2026",
-    "source": "Personal Blog",
-    "slug": "robot-foundation-models",
-    "languages": {
-      "en": {
-        "label": "EN",
-        "title": "The Next Step for Robot Foundation Models: Adaptation, Reasoning, and Real-World Evaluation",
-        "summary": "A first-principles look at robot foundation models: why deployment depends on cheap policy adaptation, interfaces that turn VLM reasoning into low-level control, and real-world evaluation infrastructure.",
-        "contentUrl": "data/blog/robot-foundation-models-en.md"
-      },
-      "cn": {
-        "label": "CN",
-        "title": "Robot Foundation Models 的下一步：从更大的模型，到可适配、可推理、可评测的闭环",
-        "summary": "从第一性原理出发，梳理 robot foundation models 落地所需的三个核心能力：低成本适配、把 VLM 推理转化为低层控制，以及真实世界可规模化评测。",
-        "contentUrl": "data/blog/robot-foundation-models-cn.md"
-      }
-    }
+    "date": "Oct 2026",
+    "source": "UniPat AI",
+    "slug": "paperbenchx",
+    "title": "PaperBenchX: Can AI Reproduce Science Across Disciplines?",
+    "summary": "PaperBenchX evaluates whether AI agents can reproduce published scientific results across disciplines, with 93 tasks spanning 12 research areas and six scientific domains. It tests scientific modeling, execution in domain-native environments, and validation through reproducible evidence.",
+    "url": "https://unipat.ai/blog/PaperBenchX"
   },
   "archive": [
     {
@@ -25,7 +14,26 @@
     },
     {
       "title": "The Next Step for Robot Foundation Models: Adaptation, Reasoning, and Real-World Evaluation",
-      "url": "#robot-foundation-models"
+      "url": "#robot-foundation-models",
+      "post": {
+        "date": "Jun 2026",
+        "source": "Personal Blog",
+        "slug": "robot-foundation-models",
+        "languages": {
+          "en": {
+            "label": "EN",
+            "title": "The Next Step for Robot Foundation Models: Adaptation, Reasoning, and Real-World Evaluation",
+            "summary": "A first-principles look at robot foundation models: why deployment depends on cheap policy adaptation, interfaces that turn VLM reasoning into low-level control, and real-world evaluation infrastructure.",
+            "contentUrl": "data/blog/robot-foundation-models-en.md"
+          },
+          "cn": {
+            "label": "CN",
+            "title": "Robot Foundation Models 的下一步：从更大的模型，到可适配、可推理、可评测的闭环",
+            "summary": "从第一性原理出发，梳理 robot foundation models 落地所需的三个核心能力：低成本适配、把 VLM 推理转化为低层控制，以及真实世界可规模化评测。",
+            "contentUrl": "data/blog/robot-foundation-models-cn.md"
+          }
+        }
+      }
     },
     {
       "title": "SaaS-Bench: Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows?",
