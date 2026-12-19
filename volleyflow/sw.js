@@ -1,6 +1,6 @@
 // The build binds the worker to one complete set of static files.
 const prefix = 'volleyflow-shell-'
-const cacheName = prefix + '63bfa8a693a4511e34712d394f1c0fe9ec75f65223337f4d243d01c14c8547d2'
+const cacheName = prefix + 'a156375cc552b53a3d90f6559d0838b23513b758d37d2de1b1250ae9292d92c2'
 const root = self.registration.scope
 const files = ['./', 'manifest.webmanifest', 'icon-256.png', 'icon-512.png']
 const urls = files.map(path => new URL(path, root).href)
@@ -11,7 +11,7 @@ async function precache() {
   const responses = await Promise.all(urls.map(async (url, index) => {
     const response = await fetch(url, {cache:'no-store', redirect:'error'})
     if (!response.ok) throw new Error('Missing ' + files[index])
-    if (index === 0 && !(await response.clone().text()).includes('content="63bfa8a693a4511e34712d394f1c0fe9ec75f65223337f4d243d01c14c8547d2"'))
+    if (index === 0 && !(await response.clone().text()).includes('content="a156375cc552b53a3d90f6559d0838b23513b758d37d2de1b1250ae9292d92c2"'))
       throw new Error('Unexpected app version')
     return response
   }))
