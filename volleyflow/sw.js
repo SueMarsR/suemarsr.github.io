@@ -1,6 +1,6 @@
 // The build binds the worker to one complete set of static files.
 const prefix = 'volleyflow-shell-'
-const cacheName = prefix + '39a83897d6337627fe296be67ece84e5a7d0ad6cf7c259751aa678103ef91413'
+const cacheName = prefix + 'fa540df621626ab94b6787f9094fd65778645c2b53a4ba14f9ce16d271fb34b7'
 const root = self.registration.scope
 const files = ['./', 'manifest.webmanifest', 'icon-256.png', 'icon-512.png']
 const urls = files.map(path => new URL(path, root).href)
@@ -11,7 +11,7 @@ async function precache() {
   const responses = await Promise.all(urls.map(async (url, index) => {
     const response = await fetch(url, {cache:'no-store', redirect:'error'})
     if (!response.ok) throw new Error('Missing ' + files[index])
-    if (index === 0 && !(await response.clone().text()).includes('content="39a83897d6337627fe296be67ece84e5a7d0ad6cf7c259751aa678103ef91413"'))
+    if (index === 0 && !(await response.clone().text()).includes('content="fa540df621626ab94b6787f9094fd65778645c2b53a4ba14f9ce16d271fb34b7"'))
       throw new Error('Unexpected app version')
     return response
   }))
@@ -35,13 +35,15 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 
 // A browser can evict site storage while the worker is still registered.
 self.addEventListener('message', event => {
-  if (event.data !== 'check-offline' || !event.ports[0]) return
+  const revision = event.data === 'check-revision'
+  if ((!revision && event.data !== 'check-offline') || !event.ports[0]) return
   event.waitUntil((async () => {
     try {
       const cache = await caches.open(cacheName)
       const keys = await cache.keys()
       if (!urls.every(url => keys.some(request => request.url === url))) await precache()
-      event.ports[0].postMessage(true)
+      // Older open editors still expect a boolean.
+      event.ports[0].postMessage(revision ? 'fa540df621626ab94b6787f9094fd65778645c2b53a4ba14f9ce16d271fb34b7' : true)
     } catch {
       event.ports[0].postMessage(false)
     }
@@ -54,6 +56,17 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url)
   url.search = ''
   url.hash = ''
+  // Explicit online recovery path. If the network drops, keep working offline.
+  if (url.href === root + 'latest.html' && request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, {cache:'no-store'})
+        if (response.ok) return response
+      } catch {}
+      return (await caches.open(cacheName)).match(root, {ignoreVary:true})
+    })())
+    return
+  }
   const key = url.href === root + 'index.html' ? root : url.href
   if (!urls.includes(key)) return
   event.respondWith((async () => {
