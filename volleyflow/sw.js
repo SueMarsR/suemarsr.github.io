@@ -1,6 +1,6 @@
 // The build binds the worker to one complete set of static files.
 const prefix = 'volleyflow-shell-'
-const cacheName = prefix + 'b5f05198b244a00346f3ab973e704c5155ef8255dd289cf9b673f668bb8a7e95'
+const cacheName = prefix + '67149509adde636f9e3e7a390b6d4b332c60714d499d8a30ce6572ff27ca6161'
 const root = self.registration.scope
 const files = ['./', 'manifest.webmanifest', 'icon-256.png', 'icon-512.png']
 const urls = files.map(path => new URL(path, root).href)
@@ -11,7 +11,7 @@ async function precache() {
   const responses = await Promise.all(urls.map(async (url, index) => {
     const response = await fetch(url, {cache:'no-store', redirect:'error'})
     if (!response.ok) throw new Error('Missing ' + files[index])
-    if (index === 0 && !(await response.clone().text()).includes('content="b5f05198b244a00346f3ab973e704c5155ef8255dd289cf9b673f668bb8a7e95"'))
+    if (index === 0 && !(await response.clone().text()).includes('content="67149509adde636f9e3e7a390b6d4b332c60714d499d8a30ce6572ff27ca6161"'))
       throw new Error('Unexpected app version')
     return response
   }))
@@ -43,7 +43,7 @@ self.addEventListener('message', event => {
       const keys = await cache.keys()
       if (!urls.every(url => keys.some(request => request.url === url))) await precache()
       // Older open editors still expect a boolean.
-      event.ports[0].postMessage(revision ? 'b5f05198b244a00346f3ab973e704c5155ef8255dd289cf9b673f668bb8a7e95' : true)
+      event.ports[0].postMessage(revision ? '67149509adde636f9e3e7a390b6d4b332c60714d499d8a30ce6572ff27ca6161' : true)
     } catch {
       event.ports[0].postMessage(false)
     }
