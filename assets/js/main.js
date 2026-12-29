@@ -6,6 +6,7 @@ import { renderExperience } from './renderers/experience.js';
 import { renderBlog } from './renderers/blog.js';
 import { createPhotoGallery } from './renderers/photography.js';
 import { renderFeaturedResearch } from './renderers/featured-research.js';
+import { renderTools } from './renderers/tools.js';
 
 const DATA = {
   profile:      'data/profile.json',
@@ -15,6 +16,7 @@ const DATA = {
   blog:         'data/blog.json',
   photography:  'data/photography.json',
   featuredResearch: 'data/featured-research.json',
+  tools:        'data/tools.json',
 };
 
 function $(sel, root = document) { return root.querySelector(sel); }
@@ -24,43 +26,43 @@ function initNavigation() {
   const pages = $$('.page');
   const links = $$('.nav-link');
 
-  function showPage(pageId) {
-    pages.forEach((p) => p.classList.toggle('active', p.id === pageId));
-    links.forEach((l) => l.classList.toggle('active', l.dataset.page === pageId));
+  function showPage() {
+    const target = document.getElementById(location.hash.slice(1) || 'home');
+    const page = target?.closest('.page');
+    if (!page) return;
 
-    const newPage = document.getElementById(pageId);
-    if (newPage) {
-      newPage.querySelectorAll('.fade-in-section').forEach((section, i) => {
-        section.style.animation = 'none';
-        // eslint-disable-next-line no-unused-expressions
-        section.offsetHeight;
-        section.style.animation = `fadeIn 0.6s ease-out forwards ${i * 100}ms`;
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    pages.forEach((p) => p.classList.toggle('active', p === page));
+    links.forEach((link) => {
+      const current = link.hash === '#' + page.id;
+      link.classList.toggle('active', current);
+      if (current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    if (page === target) window.scrollTo({ top: 0, behavior: 'instant' });
+    else target.scrollIntoView();
   }
 
-  links.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const id = link.dataset.page;
-      if (id) showPage(id);
-    });
-  });
-
-  // Inline triggers (e.g., "View all publications →")
-  $$('[data-page-link]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      showPage(el.dataset.pageLink);
-    });
-  });
-
+  window.addEventListener('hashchange', showPage);
+  showPage();
   return showPage;
 }
 
+async function initTools() {
+  const listEl = $('#tools-list');
+  try {
+    const tools = await loadJSON(DATA.tools);
+    renderTools(tools, { listEl, shortcutsEl: $('#tool-shortcuts') });
+    $('#home-tools').hidden = false;
+  } catch (err) {
+    console.error('Tools failed to load:', err);
+    listEl.textContent = 'Could not load the tools. Please refresh to try again.';
+  }
+}
+
 async function init() {
-  initNavigation();
+  const showPage = initNavigation();
+  initTools();
 
   // Load all data in parallel
   const [profile, news, publications, experience, blog, photography, featuredResearch] = await Promise.all([
@@ -93,6 +95,10 @@ async function init() {
     latestEl:  $('#blog-latest'),
     archiveEl: $('#blog-archive'),
   });
+  // An archived article's anchor only exists after its Markdown loads.
+  if (location.hash && document.getElementById(location.hash.slice(1))?.closest('#blog-archive')) {
+    showPage();
+  }
 
   createPhotoGallery(photography, {
     galleryEl: $('#gallery-image-container'),

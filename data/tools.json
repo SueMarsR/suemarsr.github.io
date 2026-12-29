@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Zf Studio",
+    "url": "https://suemarsr.github.io/zf-studio/",
+    "image": "data/images/tools/zf-studio.jpg",
+    "action": "Compare lenses",
+    "description": "See how different lenses fit a Nikon Z f in 3D. Adjust the lighting and save a product shot."
+  },
+  {
+    "name": "Focal Stats",
+    "url": "https://suemarsr.github.io/focal-stats/",
+    "image": "data/images/tools/focal-stats.svg",
+    "action": "Analyze photos",
+    "description": "Find out which focal lengths you use most. Pick a folder of photos or explore the sample library."
+  },
+  {
+    "name": "VolleyFlow",
+    "url": "https://suemarsr.github.io/volleyflow/",
+    "image": "data/images/tools/volleyflow.svg",
+    "action": "Edit a match",
+    "description": "Automatically trim the breaks between rallies in a fixed-camera volleyball video and export your highlights."
+  }
+]

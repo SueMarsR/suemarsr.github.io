@@ -22,7 +22,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Site styles -->
-    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/main.css?v=tools">
 </head>
 <body class="text-gray-800">
 
@@ -30,13 +30,14 @@
 
         <!-- Navigation -->
         <header class="bg-white/80 backdrop-blur-sm shadow-sm rounded-xl sticky top-4 z-50 mb-8">
-            <nav class="flex items-center justify-between p-4">
+            <nav class="site-nav flex items-center justify-between" aria-label="Main">
                 <span id="nav-logo" class="text-xl font-bold text-gray-900"></span>
-                <div class="flex items-center space-x-6 text-gray-600">
-                    <a class="nav-link hover-highlight active" data-page="home">Home</a>
-                    <a class="nav-link hover-highlight"        data-page="publications">Publications</a>
-                    <a class="nav-link hover-highlight"        data-page="blog">Blog</a>
-                    <a class="nav-link hover-highlight"        data-page="photography">Photography</a>
+                <div class="nav-links flex items-center text-gray-600">
+                    <a class="nav-link hover-highlight active" href="#home" aria-current="page">Home</a>
+                    <a class="nav-link hover-highlight" href="#publications">Publications</a>
+                    <a class="nav-link hover-highlight" href="#tools">Tools</a>
+                    <a class="nav-link hover-highlight" href="#blog">Blog</a>
+                    <a class="nav-link hover-highlight" href="#photography">Photography</a>
                 </div>
             </nav>
         </header>
@@ -72,7 +73,7 @@
                     <div id="recent-publications-list" class="space-y-6"></div>
                     <div class="text-center mt-6">
                         <a class="hover-highlight text-blue-600 font-semibold cursor-pointer"
-                           data-page-link="publications">View all publications &rarr;</a>
+                           href="#publications">View all publications &rarr;</a>
                     </div>
                 </section>
 
@@ -80,12 +81,30 @@
                          class="bg-white p-6 rounded-lg shadow-md mb-8 fade-in-section"
                          style="animation-delay: 400ms;">
                 </section>
+
+                <section id="home-tools" class="bg-white p-6 rounded-lg shadow-md mb-8 fade-in-section" hidden>
+                    <h2 class="text-2xl font-bold border-b-2 border-blue-500 pb-2 mb-4">
+                        <a class="hover-highlight" href="#tools">Tools &rarr;</a>
+                    </h2>
+                    <div id="tool-shortcuts" class="tools-grid"></div>
+                </section>
             </div>
 
             <!-- Publications -->
             <div id="publications" class="page">
                 <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center fade-in-section">Selected Publications</h1>
                 <div id="publications-list" class="space-y-8"></div>
+            </div>
+
+            <!-- Tools -->
+            <div id="tools" class="page">
+                <section class="fade-in-section" aria-labelledby="tools-heading">
+                    <h1 id="tools-heading" class="text-3xl font-bold text-center mb-3">Tools</h1>
+                    <p class="text-center text-gray-600 mb-8">These tools run in your browser. Your photos and videos stay on your device.</p>
+                    <div id="tools-list" class="tools-grid">
+                        <p role="status">Loading tools…</p>
+                    </div>
+                </section>
             </div>
 
             <!-- Blog -->
@@ -125,6 +144,6 @@
         <footer id="footer" class="text-center text-gray-500 mt-16 pt-8 border-t"></footer>
     </div>
 
-    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/main.js?v=tools"></script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <title>Focal Stats sample library by focal length</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#8683c9"/>
+      <stop offset=".32" stop-color="#e3a6b7"/>
+      <stop offset=".58" stop-color="#ffd3a2"/>
+      <stop offset="1" stop-color="#ed8181"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#765688"/>
+      <stop offset="1" stop-color="#272658"/>
+    </linearGradient>
+    <linearGradient id="valley" x2="0" y2="1">
+      <stop stop-color="#4b4079"/>
+      <stop offset="1" stop-color="#191c43"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fffed6" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffb371" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v300H0z"/>
+  <circle cx="344" cy="99" r="138" fill="url(#glow)"/>
+  <circle cx="344" cy="99" r="34" fill="#fff4cb"/>
+  <path fill="#cf8b94" d="M0 133l48-22 25 12 49-10 44 19 21-6 42 16 23-14 43-17 15 4 29-12 11 4 56-16 46 17 28-3v195H0Z"/>
+  <path fill="#ad7899" d="M0 98l19 3 24 18 28 4 36 19 24-6 57 9 59 21 36-23 36 5 49-26 14-2 46-27 14 5 38-20v222H0Z"/>
+  <path fill="url(#ridge)" d="M0 113l42 23 35 4 53 24 46 8 46 17 63-30 24-3 20-14 55 4 23-9 50-27 23-4v194H0Z"/>
+  <path fill="url(#valley)" d="M0 140l58 26 44 8 41 12 32 17 64 11 52-20 52-10 67-29 18 1 52-21v165H0Z"/>
+  <!-- Counts in the app's demo library, scaled by two pixels per photo. -->
+  <g fill="#fff" fill-opacity=".8">
+    <rect x="105" y="198" width="30" height="28" rx="6"/>
+    <rect x="165" y="110" width="30" height="116" rx="6" fill-opacity="1"/>
+    <rect x="225" y="164" width="30" height="62" rx="6"/>
+    <rect x="285" y="202" width="30" height="24" rx="6"/>
+    <rect x="345" y="188" width="30" height="38" rx="6"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="500">
+    <text x="120" y="253">24</text>
+    <text x="180" y="253">35</text>
+    <text x="240" y="253">50</text>
+    <text x="300" y="253">70</text>
+    <text x="360" y="253">85</text>
+    <text x="180" y="92" font-size="34" font-weight="700">35<tspan font-size="20"> mm</tspan></text>
+  </g>
+</svg>
