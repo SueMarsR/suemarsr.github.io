@@ -1,5 +1,9 @@
 [
   {
+    "date": "Nov 2026",
+    "html": "Our <a href=\"https://arxiv.org/abs/2611.04087\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link\">ScienceVision preprint</a> is now on arXiv. Try the <a href=\"https://unipat.ai/blog/ScienceVision\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link\">interactive 3D examples</a> from all five disciplines."
+  },
+  {
     "date": "Oct 2026",
     "html": "New blog: <a href=\"https://unipat.ai/blog/PaperBenchX\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link\">PaperBenchX: Can AI Reproduce Science Across Disciplines?</a>."
   },

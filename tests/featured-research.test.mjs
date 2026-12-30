@@ -24,10 +24,16 @@ test('renderFeaturedResearch renders the research artifact and hardened links', 
   assert.match(mountEl.innerHTML, /SkillNav/);
 });
 
-test('featured research data names SkillNav then SaaS-Bench with canonical links', async () => {
+test('Research Highlights features SkillNav and ScienceVision with canonical links', async () => {
   const projects = JSON.parse(await readFile(new URL('../data/featured-research.json', import.meta.url), 'utf8'));
 
-  assert.deepEqual(projects.map(({ name }) => name), ['SkillNav', 'SaaS-Bench']);
-  assert.ok(projects[0].links.some(({ url }) => url === 'https://github.com/HLR/SkillNav'));
-  assert.ok(projects[1].links.some(({ url }) => url === 'https://github.com/UniPat-AI/SaaS-Bench'));
+  assert.deepEqual(projects.map(({ name }) => name), ['SkillNav', 'ScienceVision']);
+  const [skillNav, scienceVision] = projects;
+  assert.ok(skillNav.links.some(({ url }) => url === 'https://github.com/HLR/SkillNav'));
+  assert.deepEqual(scienceVision.links, [
+    { label: 'Paper', url: 'https://arxiv.org/abs/2611.04087' },
+    { label: 'Project', url: 'https://unipat.ai/blog/ScienceVision' },
+    { label: 'Code', url: 'https://github.com/UniPat-AI/ScienceVision' },
+    { label: 'Dataset', url: 'https://huggingface.co/datasets/UnipatAI/ScienceVision' },
+  ]);
 });

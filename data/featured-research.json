@@ -13,16 +13,17 @@
     ]
   },
   {
-    "name": "SaaS-Bench",
-    "label": "Multimodal Reasoning · Computer-Use Agents",
-    "venue": "NeurIPS 2026 ED Track · Poster",
-    "summary": "An evaluation benchmark for computer-use agents completing multi-step professional workflows in real, self-hosted SaaS applications, scored by task verifiers that inspect application state.",
-    "artifact": "Locally deployable task environments and an evaluation harness with verifier contracts.",
-    "image": "data/images/pub/publication-SaaS-Bench.svg",
+    "name": "ScienceVision",
+    "label": "3D Reasoning · AI for Science",
+    "venue": "arXiv preprint · 2026",
+    "summary": "On our benchmark of 250 questions across five disciplines, all 12 models scored higher with the original 3D files than with fixed 2D views. The average gap was 17.2 percentage points.",
+    "artifact": "3D files, expert reference answers, interactive viewers, and scoring code.",
+    "image": "data/images/pub/publication-ScienceVision.svg",
     "links": [
-      { "label": "Paper", "url": "https://arxiv.org/abs/2605.15777" },
-      { "label": "Project", "url": "https://unipat.ai/blog/SaaS-Bench" },
-      { "label": "Code", "url": "https://github.com/UniPat-AI/SaaS-Bench" }
+      { "label": "Paper", "url": "https://arxiv.org/abs/2611.04087" },
+      { "label": "Project", "url": "https://unipat.ai/blog/ScienceVision" },
+      { "label": "Code", "url": "https://github.com/UniPat-AI/ScienceVision" },
+      { "label": "Dataset", "url": "https://huggingface.co/datasets/UnipatAI/ScienceVision" }
     ]
   }
 ]

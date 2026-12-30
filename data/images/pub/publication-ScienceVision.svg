@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="ScienceVision" style="background: #2847A6">
+  <rect width="256" height="256" fill="#2847A6"/>
+
+  <!-- Inspection frame around a 3D structure -->
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M67 34H45v22 M189 34h22v22 M45 144v22h22 M211 144v22h-22"/>
+    <g stroke="#A5D9FF" stroke-width="3">
+      <path d="M128 33 188 67 188 133 128 167 68 133 68 67Z"/>
+      <path d="M68 67 128 101 188 67 M128 101v66"/>
+      <path d="M68 133 128 99 188 133 M128 99V33" stroke-dasharray="3 7" opacity=".65"/>
+    </g>
+    <path d="M128 44V100L80 127 M128 100 176 127 M128 100 162 81" stroke-width="6"/>
+  </g>
+  <g fill="#fff" stroke="#2847A6" stroke-width="3">
+    <circle cx="128" cy="44" r="11"/>
+    <circle cx="80" cy="127" r="11"/>
+    <circle cx="176" cy="127" r="11"/>
+    <circle cx="162" cy="81" r="8"/>
+    <circle cx="128" cy="100" r="16"/>
+  </g>
+  <text x="128" y="215" font-family="Inter, ui-sans-serif, system-ui, sans-serif"
+        font-size="29" font-weight="700" fill="#fff" text-anchor="middle">ScienceVision</text>
+</svg>

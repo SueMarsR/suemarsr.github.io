@@ -99,7 +99,12 @@ body {
   text-decoration: none;
 }
 
-/* ---------- Publication author list ---------- */
+/* ---------- Publications ---------- */
+#publications-list img[src$=".svg"] {
+  /* Let the SVG viewBox fit the illustration inside the wide mobile banner. */
+  object-fit: fill;
+}
+
 .publication-authors {
   font-style: italic;
 }
@@ -164,7 +169,6 @@ body {
 .featured-research-card img {
   background: #f8fafc;
   height: 11rem;
-  object-fit: cover;
   width: 100%;
 }
 

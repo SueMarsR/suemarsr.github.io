@@ -75,6 +75,8 @@ test('SaaS-Bench marks its first three authors as equal contributors', async () 
   const publications = JSON.parse(await readFile(new URL('../data/publications.json', import.meta.url), 'utf8'));
   const saasBench = publications.find((pub) => pub.title.startsWith('SaaS-Bench:'));
 
+  assert.equal(saasBench.title, 'SaaS-Bench: Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows?');
+  assert.equal(saasBench.venue, 'NeurIPS 2026 ED Track (Poster)');
   assert.deepEqual(
     saasBench.authors.slice(0, 3).map(({ name, equalContrib }) => ({ name, equalContrib })),
     [
@@ -85,17 +87,34 @@ test('SaaS-Bench marks its first three authors as equal contributors', async () 
   );
 });
 
-test('recent publications foreground Meta-Ctrl and SaaS-Bench', async () => {
+test('recent publications foreground ScienceVision and Meta-Ctrl', async () => {
   const publications = JSON.parse(await readFile(new URL('../data/publications.json', import.meta.url), 'utf8'));
   const mountEl = { innerHTML: '' };
 
   renderRecentPublications(publications, mountEl, 2);
 
+  assert.match(mountEl.innerHTML, /ScienceVision: Can AI Observe and Reason Like a Scientist\?/);
+  assert.match(mountEl.innerHTML, /<span class="author-me">Tianyi Ma\*<\/span>, Jing Gu\*/);
   assert.match(mountEl.innerHTML, /Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints/);
   assert.match(mountEl.innerHTML, /CoRL 2026 \(Spotlight\)/);
-  assert.match(mountEl.innerHTML, /SaaS-Bench: Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows\?/);
-  assert.match(mountEl.innerHTML, /NeurIPS 2026 ED Track \(Poster\)/);
-  assert.doesNotMatch(mountEl.innerHTML, /CLAMP/);
+  assert.doesNotMatch(mountEl.innerHTML, /SaaS-Bench|CLAMP/);
+});
+
+test('ScienceVision shares its cover and resources with the highlight and credits both first authors', async () => {
+  const [pub] = JSON.parse(await readFile(new URL('../data/publications.json', import.meta.url), 'utf8'));
+  const highlights = JSON.parse(await readFile(new URL('../data/featured-research.json', import.meta.url), 'utf8'));
+  const highlight = highlights.find(project => project.name === 'ScienceVision');
+
+  assert.equal(pub.title, 'ScienceVision: Can AI Observe and Reason Like a Scientist?');
+  assert.deepEqual(pub.authors.filter(a => a.equalContrib).map(a => a.name), ['Tianyi Ma', 'Jing Gu']);
+  assert.equal(pub.authors[0].isMe, true);
+  assert.equal(pub.image, highlight.image);
+  const svg = await readFile(new URL('../' + pub.image, import.meta.url), 'utf8');
+  assert.match(svg, /viewBox="0 0 256 256"/);
+  assert.match(svg, />ScienceVision<\/text>/);
+  assert.deepEqual(Object.values(pub.links).sort(), highlight.links.map(link => link.url).sort());
+  assert.ok(pub.bibtex.includes('author={' + pub.authors.map(a => a.name).join(' and ') + '}'));
+  assert.match(pub.bibtex, /eprint=\{2611\.04087\}/);
 });
 
 test('Meta-Ctrl publication matches its canonical paper record', async () => {
@@ -103,7 +122,6 @@ test('Meta-Ctrl publication matches its canonical paper record', async () => {
   const metaCtrl = publications.find((pub) => pub.title.startsWith('Meta-Ctrl:'));
 
   assert.ok(metaCtrl, 'Meta-Ctrl publication is missing');
-  assert.equal(publications[0], metaCtrl, 'Meta-Ctrl should be the newest publication');
   assert.equal(metaCtrl.venue, 'CoRL 2026 (Spotlight)');
   assert.deepEqual(
     metaCtrl.authors.map(({ name, equalContrib, isMe }) => ({ name, equalContrib, isMe })),

@@ -1,5 +1,32 @@
 [
   {
+    "title": "ScienceVision: Can AI Observe and Reason Like a Scientist?",
+    "authors": [
+      { "name": "Tianyi Ma", "equalContrib": true, "isMe": true },
+      { "name": "Jing Gu", "equalContrib": true },
+      { "name": "Haozhe Zhao" },
+      { "name": "Liang Chen" },
+      { "name": "Yunfan Zhang" },
+      { "name": "Haijun Su" },
+      { "name": "Jialong Wu" },
+      { "name": "Le Xue" },
+      { "name": "Arnav Das" },
+      { "name": "Dustin Tran" },
+      { "name": "Yinfei Yang" },
+      { "name": "Andrew Dai" },
+      { "name": "Kuan Li" }
+    ],
+    "venue": "arXiv preprint, 2026",
+    "image": "data/images/pub/publication-ScienceVision.svg",
+    "links": {
+      "pdf": "https://arxiv.org/abs/2611.04087",
+      "project": "https://unipat.ai/blog/ScienceVision",
+      "code": "https://github.com/UniPat-AI/ScienceVision",
+      "dataset": "https://huggingface.co/datasets/UnipatAI/ScienceVision"
+    },
+    "bibtex": "@misc{ma2026sciencevisionaiobservereason,\n  title={ScienceVision: Can AI Observe and Reason Like a Scientist?},\n  author={Tianyi Ma and Jing Gu and Haozhe Zhao and Liang Chen and Yunfan Zhang and Haijun Su and Jialong Wu and Le Xue and Arnav Das and Dustin Tran and Yinfei Yang and Andrew Dai and Kuan Li},\n  year={2026},\n  eprint={2611.04087},\n  archivePrefix={arXiv},\n  primaryClass={cs.CV},\n  url={https://arxiv.org/abs/2611.04087}\n}"
+  },
+  {
     "title": "Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints",
     "authors": [
       { "name": "Gwen Yidou-Weng", "equalContrib": true },
